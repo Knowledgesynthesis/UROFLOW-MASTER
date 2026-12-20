@@ -1,140 +1,85 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
-import ModuleCard from '../components/ModuleCard';
-import {
-  Droplet,
-  Activity,
-  Heart,
-  Users,
-  User,
-  Brain,
-  Stethoscope,
-  ClipboardList,
-  GraduationCap
-} from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { useProgress } from '@/store/progress';
+import { topicMastery } from '@/lib/mastery';
+import { PILLARS, PILLAR_ORDER as ORDER, TOPICS } from '@/content/topics';
+import { QUESTIONS } from '@/content/questions';
+import { CASES } from '@/content/cases';
+import { Card } from '@/components/ui/Card';
+import { Ring } from '@/components/ui/Ring';
+import { TopicIcon } from '@/components/ui/TopicIcon';
 
-const Home: React.FC = () => {
-  const modules = [
-    {
-      title: 'Urinary Incontinence',
-      description: 'Learn about stress, urge, mixed, overflow, functional, and transient incontinence with pathophysiology and management.',
-      icon: Droplet,
-      path: '/incontinence',
-    },
-    {
-      title: 'LUTS & Voiding Dysfunction',
-      description: 'Explore irritative vs obstructive LUTS, evaluation algorithms, and management strategies.',
-      icon: Activity,
-      path: '/luts',
-    },
-    {
-      title: 'Pelvic Floor Disorders',
-      description: 'Understand pelvic organ prolapse, pelvic floor dysfunction, and their relationship to incontinence.',
-      icon: Heart,
-      path: '/pelvic-floor',
-    },
-    {
-      title: 'Female-Urology Interface',
-      description: 'Postpartum issues, menopause effects, and pregnancy-related urinary concerns.',
-      icon: Users,
-      path: '/female-interface',
-    },
-    {
-      title: 'Male-Urology Interface',
-      description: 'BPH-related LUTS, prostate enlargement, and overflow patterns in men.',
-      icon: User,
-      path: '/male-interface',
-    },
-    {
-      title: 'Neurologic Bladder',
-      description: 'Neurogenic bladder disorders, spinal cord lesions, and management approaches.',
-      icon: Brain,
-      path: '/neurogenic',
-    },
-    {
-      title: 'Diagnostic Tools',
-      description: 'Interactive PVR interpreter, bladder diaries, urodynamics basics, and evaluation tools.',
-      icon: Stethoscope,
-      path: '/diagnostics',
-    },
-    {
-      title: 'Management Framework',
-      description: 'Stepwise approach from conservative to pharmacologic to procedural management.',
-      icon: ClipboardList,
-      path: '/management',
-    },
-  ];
+const CHANGED: string[] = [
+  'AUA BPH guideline 2026 (May 2026) replaces the 2021/2023 versions: procedures by prostate size, the drug-coated balloon at 20-80 mL and embolization at 50 mL or more; a 5-ARI fits a prostate over 30 mL or PSA over 1.5 ng/mL.',
+  'AUA/SUFU OAB guideline 2024: no forced first, second and third line; counsel on anticholinergic dementia risk; vibegron is labelled for men on BPH treatment (2025).',
+  'AUA/SUFU microhematuria amendment 2025: women stay low risk until 60 and are never high risk on age alone; low-risk patients repeat the urinalysis within 6 months.',
+  'AAP 2026 febrile UTI guideline (8 days to 5 years): catheter culture of 10,000 CFU/mL with inflammation counts; ultrasound after the first febrile UTI, VCUG only if it is abnormal or the UTI recurs; 5-7 day courses.',
+  'AUA/SUFU/AUGS 2025 guideline on genitourinary syndrome of menopause, and FDA changes to hormone therapy boxed warnings from November 2025.',
+  'AUA recurrent UTI amendment 2025 covers methenamine, D-mannose and water; pivmecillinam (2024) and gepotidacin (2025) are new oral options in the US.',
+  'Implanted tibial nerve stimulators for OAB: eCoin (2022), Revi (2023), Altaviva (2025).',
+  'EAU/ESPU/ERN 2025 joint guideline on spinal dysraphism replaces the old pediatric neurogenic bladder chapter.',
+  'AUA/SUFU incontinence after prostate treatment amendment 2024; UPSTREAM 5-year and FUTURE (2025) test the value of urodynamics.',
+  'ICS terms: storage, voiding and post-voiding symptoms replace irritative and obstructive; nocturia is any void in the main sleep period, and frequency is a complaint, not a number.',
+];
+
+export default function Home() {
+  const p = useProgress();
+  const ms = TOPICS.map((t) => ({ t, v: topicMastery(t.id, p) }));
+  const overall = ms.reduce((a, m) => a + m.v, 0) / ms.length;
+  const right = Object.entries(p.answers).filter(([, v]) => v).length;
+  const next = ms.find((m) => m.v < 0.7)?.t ?? TOPICS[0];
 
   return (
-    <div className="max-w-7xl mx-auto">
-      {/* Hero Section */}
-      <div className="text-center mb-12">
-        <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-gray-100 mb-4">
-          Welcome to UroFlow Master
-        </h1>
-        <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-          A comprehensive educational platform for learning about urinary incontinence,
-          pelvic floor disorders, and lower urinary tract symptoms (LUTS).
-        </p>
-      </div>
-
-      {/* Educational Disclaimer */}
-      <div className="card bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-800 mb-12">
-        <div className="flex items-start space-x-3">
-          <GraduationCap className="text-blue-600 dark:text-blue-400 mt-1" size={24} />
-          <div>
-            <h3 className="font-semibold text-blue-900 dark:text-blue-100 mb-2">
-              Educational Purpose Only
-            </h3>
-            <p className="text-blue-800 dark:text-blue-200 text-sm">
-              This app is designed for educational and training purposes. It does not provide
-              medical advice and should not be used for clinical decision-making.
-            </p>
+    <div className="space-y-6">
+      <Card className="relative overflow-hidden p-5 sm:p-7">
+        <div className="absolute -right-12 -top-12 h-52 w-52 rounded-full bg-primary/10" />
+        <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center">
+          <div className="min-w-0 flex-1">
+            <h1 className="text-3xl font-bold tracking-tight">UroFlow Master</h1>
+            <p className="mt-2 max-w-xl text-muted-foreground">The lower urinary tract from the micturition reflex to the clinic: generate and read uroflow curves, run urodynamic tracings, analyze bladder diaries, stage prolapse with POP-Q, and treat stress incontinence, overactive bladder, BPH, neurogenic bladder and childhood enuresis. Every number links to its source.</p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <Link to={`/learn/${next.id}`} className="inline-flex items-center gap-1 rounded-xl bg-primary px-4 py-2 font-medium text-primary-foreground">{overall > 0 ? 'Continue' : 'Start'}: {next.name} <ArrowRight className="h-4 w-4" /></Link>
+              <Link to="/practice" className="inline-flex items-center gap-1 rounded-xl border px-4 py-2 font-medium">Quiz me</Link>
+            </div>
+          </div>
+          <div className="flex items-center gap-3">
+            <Ring value={overall} size={96} stroke={9} label={`Mastery ${Math.round(overall * 100)}%`} />
+            <div className="text-sm text-muted-foreground"><div className="font-semibold text-foreground">Mastery</div>{right}/{QUESTIONS.length} questions<br />{Object.values(p.cases).filter(Boolean).length}/{CASES.length} cases</div>
           </div>
         </div>
+      </Card>
+
+      <div className="grid gap-4 md:grid-cols-2">
+        {ORDER.map((pid) => {
+          const pl = PILLARS[pid];
+          return (
+            <Card key={pid} className="min-w-0 p-4">
+              <div className="mb-3 flex items-baseline justify-between">
+                <h2 className="font-semibold" style={{ color: `hsl(${pl.hue} 60% 42%)` }}>{pl.name}</h2>
+                <span className="text-xs text-muted-foreground">{pl.blurb}</span>
+              </div>
+              <div className="grid grid-cols-1 gap-1">
+                {ms.filter((m) => m.t.pillar === pid).map(({ t, v }) => (
+                  <Link key={t.id} to={`/learn/${t.id}`} className="flex min-w-0 items-center gap-3 rounded-xl p-1.5 hover:bg-muted">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style={{ background: `hsl(${t.hue} 70% 50% / .15)` }}><TopicIcon name={t.icon} className="h-5 w-5" style={{ color: `hsl(${t.hue} 65% 40%)` }} /></span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-medium">{t.name}</span>
+                      <span className="block truncate text-xs text-muted-foreground">{t.oneLiner}</span>
+                    </span>
+                    <Ring value={v} size={34} stroke={4} color={`hsl(${t.hue} 65% 45%)`} label={`${t.name} ${Math.round(v * 100)}%`} />
+                  </Link>
+                ))}
+              </div>
+            </Card>
+          );
+        })}
       </div>
 
-      {/* Module Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-        {modules.map((module, index) => (
-          <ModuleCard
-            key={index}
-            title={module.title}
-            description={module.description}
-            icon={module.icon}
-            path={module.path}
-          />
-        ))}
-      </div>
-
-      {/* Quick Links */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="card hover:shadow-lg transition-shadow">
-          <h3 className="text-xl font-bold mb-3 text-gray-900 dark:text-gray-100">
-            Assessment Center
-          </h3>
-          <p className="text-gray-600 dark:text-gray-300 mb-4">
-            Test your knowledge with interactive questions and case scenarios.
-          </p>
-          <Link to="/assessment" className="btn-primary inline-block">
-            Start Assessment
-          </Link>
-        </div>
-
-        <div className="card hover:shadow-lg transition-shadow">
-          <h3 className="text-xl font-bold mb-3 text-gray-900 dark:text-gray-100">
-            Medical Glossary
-          </h3>
-          <p className="text-gray-600 dark:text-gray-300 mb-4">
-            Quick reference for urologic and urogynecologic terminology.
-          </p>
-          <Link to="/glossary" className="btn-primary inline-block">
-            Browse Glossary
-          </Link>
-        </div>
-      </div>
+      <Card className="p-4">
+        <h2 className="mb-3 font-semibold">What changed lately</h2>
+        <ul className="grid gap-2 text-sm md:grid-cols-2">{CHANGED.map((c) => <li key={c} className="flex gap-2"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />{c}</li>)}</ul>
+        <Link to="/sources" className="mt-3 inline-flex items-center gap-1 text-sm text-primary">Sources and what was checked <ArrowRight className="h-3 w-3" /></Link>
+      </Card>
     </div>
   );
-};
-
-export default Home;
+}
