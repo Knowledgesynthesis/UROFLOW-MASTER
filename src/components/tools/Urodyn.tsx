@@ -398,7 +398,7 @@ function IcsNomogram() {
     : z === 'equivocal' ? 'Equivocal: decide on the whole picture (symptoms, prostate size, PVR, trace pattern) and whether an outlet procedure is wanted at all.'
       : cz === 'weak' ? 'Not obstructed and weak: the low flow is detrusor underactivity. An outlet procedure is unlikely to help; think of timed/double voiding or catheterisation if retention.' : 'Neither obstructed nor weak: look elsewhere for the symptoms (storage dysfunction, nocturnal polyuria).';
   return (
-    <Frame id="ics-nomogram" title="ICS nomogram with BOOI and BCI (men)" sub="Drag the point or use the sliders. Bands: BOOI 20 and 40 (obstruction), BCI 100 and 150 (contractility)." src={['ud-ics-male2019', 'ud-abrams1999', 'ud-liu2018', 'ud-aua-bph2023']}>
+    <Frame id="ics-nomogram" title="ICS nomogram with BOOI and BCI (men)" sub="Drag the point or use the sliders. Bands: BOOI 20 and 40 (obstruction), BCI 100 and 150 (contractility)." src={['ud-ics-male2019', 'ud-abrams1999', 'ud-liu2018', 'ml-aua-bph26-1']}>
       <Chips label="Preset" active={preset} items={Object.entries(N_PRESETS).map(([v, x]) => ({ v: v as NPreset, l: x.l }))} onPick={(v) => { const x = N_PRESETS[v]; setQ(x.q); setP(x.p); setVv(x.vv); setPvr(x.pvr); setPreset(v); }} />
       <div className="mt-3 grid gap-3 md:grid-cols-[1.3fr_1fr]">
         <div className="touch-none rounded-xl border p-2">
@@ -445,7 +445,7 @@ function IcsNomogram() {
           BOOI = {p} - 2×{q} = <b>{bo}</b> ({'<'}20 unobstructed, 20-40 equivocal, {'>'}40 obstructed). BCI = {p} + 5×{q} = <b>{bc}</b> ({'<'}100 weak, 100-150 normal, {'>'}150 strong). BVE = {vv}/({vv}+{pvr}) = {fx(eff)}%. {next}
         </Verdict>
       </div>
-      <p className="mt-2 text-xs text-muted-foreground">Valid for men with a representative void, using Qmax from the pressure-flow study (not free flow) and PdetQmax at that moment. Straining invalidates it. AUA 2023: consider pressure-flow before BPH intervention when the diagnosis is uncertain; EAU 2026 lists specific indications.</p>
+      <p className="mt-2 text-xs text-muted-foreground">Valid for men with a representative void, using Qmax from the pressure-flow study (not free flow) and PdetQmax at that moment. Straining invalidates it. AUA 2026: urodynamics when the diagnosis is uncertain; EAU 2026 lists specific indications.</p>
     </Frame>
   );
 }
@@ -557,7 +557,7 @@ const DEC_NODES: Record<string, TreeNode> = {
   men: {
     q: 'Which applies?',
     options: [
-      { label: 'Typical BPH picture, clear diagnosis', result: { tone: 'ok', title: 'Pressure-flow not routinely needed', body: 'UPSTREAM (820 men): UDS was non-inferior for IPSS but did not reduce surgery (38% vs 36%); at 5 years still no difference. AUA 2023: PVR before intervention, consider uroflow; pressure-flow when the diagnosis is uncertain.', src: ['ud-upstream2020', 'ud-upstream5y2025', 'ud-aua-bph2023'] } },
+      { label: 'Typical BPH picture, clear diagnosis', result: { tone: 'ok', title: 'Pressure-flow not routinely needed', body: 'UPSTREAM (820 men): UDS was non-inferior for IPSS but did not reduce surgery (38% vs 36%); at 5 years still no difference. AUA 2026: PVR and prostate imaging before any procedure, uroflow optional; urodynamics when the diagnosis is uncertain.', src: ['ud-upstream2020', 'ud-upstream5y2025', 'ml-aua-bph26-1'] } },
       { label: 'Uncertain: Qmax >10 mL/s, cannot void >150 mL, age <50 or >80, failed prior surgery, retention with suspected weak detrusor', result: { tone: 'warn', title: 'Do a pressure-flow study', body: 'EAU 2026 (weak): UDS before invasive treatment in men who cannot void >150 mL, with predominantly voiding LUTS and Qmax >10 mL/s, aged >80 or <50, or after failed invasive treatment; non-invasive tests cannot replace PFS for diagnosing BOO (strong). AUA 2012 (standard): PFS when knowing about obstruction matters before invasive therapy. Video-urodynamics for suspected primary bladder neck obstruction or dysfunctional voiding in young men.', src: ['ud-eau-mluts2026', 'ud-aua-uds2012'] } },
     ],
   },

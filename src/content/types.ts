@@ -17,7 +17,7 @@ export interface Fact {
   /** one to three short sentences or a compact list (lines starting "- ") */
   body: string;
   src: SourceId[];
-  /** marks a rule that differs by US state or country */
+  /** marks practice that differs between guidelines (AUA, EAU, NICE) or countries */
   varies?: boolean;
   /** marks something that changed recently or is pending */
   updated?: string;
