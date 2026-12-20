@@ -25,7 +25,7 @@ export function FactCard({ f, hue }: { f: Fact; hue: number }) {
     <Card className="flex flex-col p-4" style={{ borderTop: `3px solid hsl(${hue} 65% 50%)` }}>
       <div className="mb-1 flex flex-wrap items-center gap-2">
         <h3 className="font-semibold">{f.title}</h3>
-        {f.varies && <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2 py-0.5 text-[11px] font-medium text-amber-800 dark:text-amber-300"><MapPin className="h-3 w-3" /> Varies by state</span>}
+        {f.varies && <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2 py-0.5 text-[11px] font-medium text-amber-800 dark:text-amber-300"><MapPin className="h-3 w-3" /> Practice varies</span>}
         {f.updated && <span className="inline-flex items-center gap-1 rounded-full bg-sky-500/15 px-2 py-0.5 text-[11px] font-medium text-sky-800 dark:text-sky-300"><Clock className="h-3 w-3" /> {f.updated}</span>}
       </div>
       <FactBody body={f.body} />
