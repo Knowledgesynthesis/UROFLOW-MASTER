@@ -1,65 +1,24 @@
 # UroFlow Master
 
-A comprehensive educational platform for learning about urinary incontinence, pelvic floor disorders, and lower urinary tract symptoms (LUTS).
+Interactive course on the lower urinary tract for students, residents and clinicians: micturition control, LUTS terminology, urinalysis and hematuria, uroflowmetry, residual and bladder diary, urodynamics, stress incontinence, overactive bladder, incontinence in older adults, BPH and retention, incontinence after prostate treatment, prolapse and the postpartum pelvic floor, GSM and recurrent UTI, bladder pain syndrome, neurogenic bladder, and children's enuresis, bladder and bowel dysfunction, valves, spina bifida and reflux.
 
-## Features
+- 22 topics in 7 pillars, each with definitions, facts with sources, traps, and interactive tools: a uroflow curve generator, multichannel urodynamic tracings, the ICS pressure-flow nomogram, a bladder diary analyzer, a POP-Q builder with a moving sagittal figure, a neural lesion mapper, VUR grade drawings, pathway walkers and calculators.
+- Cases with branching steps, board-style questions, flashcards, a formulas page and a sources page listing what could not be confirmed in full text.
+- Every fact cites its source; values were checked in December 2026 against AUA/SUFU, EAU, ICS, ICCS, IUGA, AAP, NICE, ACOG/AUGS, Cochrane and FDA labels.
+- Works offline as an installable app; progress is stored in the browser only.
 
-- **8 Interactive Learning Modules**
-  - Urinary Incontinence Types
-  - LUTS & Voiding Dysfunction
-  - Pelvic Floor Disorders
-  - Female Reproductive-Urology Interface
-  - Male Reproductive-Urology Interface
-  - Neurogenic Bladder Disorders
-  - Diagnostic Tools (with interactive PVR interpreter)
-  - Stepwise Management Framework
-
-- **Assessment Center** - Test your knowledge with 15+ clinical scenarios
-- **Medical Glossary** - Quick reference for urologic terminology
-- **Dark Mode** - Toggle between light and dark themes
-- **Mobile-First Design** - Fully responsive across all devices
-
-## Tech Stack
-
-- React 18
-- TypeScript
-- Tailwind CSS
-- Vite
-- React Router DOM
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js (v16 or higher)
-- npm or yarn
-
-### Installation
-
-1. Install dependencies:
-```bash
-npm install
-```
-
-2. Start the development server:
-```bash
-npm run dev
-```
-
-3. Open your browser to `http://localhost:3000`
-
-### Build for Production
+## Develop
 
 ```bash
-npm run build
+npm ci
+npm run dev      # local server
+npm run build    # type-check, content and formula checks, production build
 ```
 
-The production-ready files will be in the `dist` directory.
+`npm run check` validates sources, topics, tools, questions, cases and the hand-worked formula self-tests; the build fails on any error.
 
-## Educational Disclaimer
+## Structure
 
-This app is for educational and training purposes only. It does not provide medical advice and should not be used for clinical decision-making. All case scenarios use synthetic data.
-
-## License
-
-© 2024 UroFlow Master. All rights reserved.
+- `src/content/domains/*.ts`: content per subject area (sources, topics, questions, flashcards, cases, items not confirmed in full text)
+- `src/components/tools/*.tsx`: interactive tools, keyed by topic
+- `src/lib/clinical/*.ts`: pure formulas and curve generators with self-tests

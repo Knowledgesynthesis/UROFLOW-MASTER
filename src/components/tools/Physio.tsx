@@ -574,60 +574,6 @@ function ThreeIQ() {
   );
 }
 
-/* ───────────────────────── 7. IPSS bench */
-
-const IPSS_Q = ['Incomplete emptying', 'Frequency (again within 2 h)', 'Intermittency', 'Urgency (hard to postpone)', 'Weak stream', 'Straining to begin', 'Nocturia (times per night)'];
-const IPSS_PRESETS: Record<string, { l: string; v: number[]; qol: number }> = {
-  mild: { l: 'Mild', v: [1, 1, 0, 1, 1, 0, 1], qol: 1 },
-  voiding: { l: 'Voiding-predominant', v: [3, 2, 4, 1, 4, 4, 2], qol: 4 },
-  storage: { l: 'Storage-predominant', v: [1, 4, 1, 5, 1, 0, 4], qol: 5 },
-};
-const BAND_TONE: Record<P.IpssBand, Tone> = { none: 'ok', mild: 'ok', moderate: 'warn', severe: 'stop' };
-
-function IpssBench() {
-  const [v, setV] = useState<number[]>([3, 3, 2, 1, 2, 2, 2]);
-  const [qol, setQol] = useState(4);
-  const r = P.ipss(v);
-  const sub = { storage: 0, voiding: 0, post: 0 };
-  v.forEach((x, k) => { sub[P.IPSS_GROUP[k]] += x; });
-  return (
-    <Frame id="ph-ipss" title="IPSS: score a man's LUTS" sub="Seven items, 0-5 each (paraphrased), plus quality of life reported separately. Severity, not diagnosis." src={['ph-eau-luts']}>
-      <Chips label="Presets" items={Object.entries(IPSS_PRESETS).map(([k, p]) => ({ v: k, l: p.l }))} onPick={(k) => { setV([...IPSS_PRESETS[k].v]); setQol(IPSS_PRESETS[k].qol); }} />
-      <div className="mt-3 grid gap-4 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
-        <div className="space-y-2">
-          {IPSS_Q.map((q, k) => (
-            <div key={q} className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-sm"><span className={cn('mr-1 rounded px-1 text-[10px] font-semibold uppercase', P.IPSS_GROUP[k] === 'storage' ? 'bg-sky-500/15' : P.IPSS_GROUP[k] === 'voiding' ? 'bg-amber-500/15' : 'bg-violet-500/15')}>{P.IPSS_GROUP[k]}</span>{q}</span>
-              <div className="flex gap-1" role="radiogroup" aria-label={q}>
-                {[0, 1, 2, 3, 4, 5].map((n) => (
-                  <button key={n} type="button" role="radio" aria-checked={v[k] === n} onClick={() => setV(v.map((x, j) => (j === k ? n : x)))}
-                    className={cn('h-7 w-7 rounded-lg border text-xs font-semibold tabular-nums', v[k] === n ? 'border-primary bg-primary text-primary-foreground' : 'hover:bg-muted')}>{n}</button>
-                ))}
-              </div>
-            </div>
-          ))}
-          <Slider label="Quality of life (0 delighted … 6 terrible)" value={qol} min={0} max={6} onChange={setQol} hint="Reported beside the total, never added to it" />
-        </div>
-        <div className="space-y-3">
-          <svg viewBox="0 0 300 52" className="h-auto w-full" role="img" aria-label={`IPSS ${r.total} of 35, ${r.band}`}>
-            {[[0, 7, 'hsl(150 60% 45%)', 'mild 1-7'], [7, 19, 'hsl(38 92% 50%)', 'moderate 8-19'], [19, 35, 'hsl(0 70% 52%)', 'severe 20-35']].map(([a, b, c, l]) => (
-              <g key={l as string}>
-                <rect x={10 + ((a as number) / 35) * 280} y={14} width={(((b as number) - (a as number)) / 35) * 280} height={12} fill={c as string} fillOpacity={0.35} />
-                <text x={10 + (((a as number) + (b as number)) / 2 / 35) * 280} y={42} textAnchor="middle" fontSize={9} className="text-muted-foreground" fill="currentColor">{l}</text>
-              </g>
-            ))}
-            <path d={`M${10 + (r.total / 35) * 280},10 l-5,-8 h10 z`} fill="hsl(var(--foreground))" />
-          </svg>
-          <Verdict tone={BAND_TONE[r.band]} title={`IPSS ${r.total} / 35: ${r.band}${' · QoL ' + qol}`}>
-            Storage {sub.storage} / 15 · Voiding {sub.voiding} / 15 · Post-voiding {sub.post} / 5. {sub.storage > sub.voiding ? 'Storage items dominate: check a 3-day bladder diary and treat storage symptoms; an alpha-blocker alone may disappoint.' : sub.voiding > sub.storage ? 'Voiding items dominate, but the score cannot tell obstruction from a weak detrusor; measure flow and PVR.' : 'Mixed picture.'}
-          </Verdict>
-          <p className="text-xs text-muted-foreground">EAU 2026 bands: 0 none, 1-7 mild, 8-19 moderate, 20-35 severe. Use the official IPSS form with patients.</p>
-        </div>
-      </div>
-    </Frame>
-  );
-}
-
 /* ───────────────────────── 8. Urinalysis reader */
 
 const GRADE_L = ['neg', 'trace', '1+', '2+', '3+'];
@@ -873,7 +819,6 @@ export const TOOLS_PHYSIO: Record<string, () => ReactElement> = {
   'luts-sorter': () => <LutsSorter />,
   'term-match': () => <TermMatch />,
   'three-iq': () => <ThreeIQ />,
-  'ph-ipss': () => <IpssBench />,
   'ua-reader': () => <UaReader />,
   'uti-accuracy': () => <UtiAccuracy />,
   'hematuria-risk': () => <HematuriaRisk />,

@@ -9,7 +9,18 @@ import { Card } from '@/components/ui/Card';
 import { Ring } from '@/components/ui/Ring';
 import { TopicIcon } from '@/components/ui/TopicIcon';
 
-const CHANGED: string[] = [];
+const CHANGED: string[] = [
+  'AUA BPH guideline 2026 (May 2026) replaces the 2021/2023 versions: procedures by prostate size, the drug-coated balloon at 20-80 mL and embolization at 50 mL or more; a 5-ARI fits a prostate over 30 mL or PSA over 1.5 ng/mL.',
+  'AUA/SUFU OAB guideline 2024: no forced first, second and third line; counsel on anticholinergic dementia risk; vibegron is labelled for men on BPH treatment (2025).',
+  'AUA/SUFU microhematuria amendment 2025: women stay low risk until 60 and are never high risk on age alone; low-risk patients repeat the urinalysis within 6 months.',
+  'AAP 2026 febrile UTI guideline (8 days to 5 years): catheter culture of 10,000 CFU/mL with inflammation counts; ultrasound after the first febrile UTI, VCUG only if it is abnormal or the UTI recurs; 5-7 day courses.',
+  'AUA/SUFU/AUGS 2025 guideline on genitourinary syndrome of menopause, and FDA changes to hormone therapy boxed warnings from November 2025.',
+  'AUA recurrent UTI amendment 2025 covers methenamine, D-mannose and water; pivmecillinam (2024) and gepotidacin (2025) are new oral options in the US.',
+  'Implanted tibial nerve stimulators for OAB: eCoin (2022), Revi (2023), Altaviva (2025).',
+  'EAU/ESPU/ERN 2025 joint guideline on spinal dysraphism replaces the old pediatric neurogenic bladder chapter.',
+  'AUA/SUFU incontinence after prostate treatment amendment 2024; UPSTREAM 5-year and FUTURE (2025) test the value of urodynamics.',
+  'ICS terms: storage, voiding and post-voiding symptoms replace irritative and obstructive; nocturia is any void in the main sleep period, and frequency is a complaint, not a number.',
+];
 
 export default function Home() {
   const p = useProgress();
