@@ -1,42 +1,48 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { ThemeProvider } from './contexts/ThemeContext';
-import Layout from './components/Layout';
-import Home from './pages/Home';
-import IncontinenceModule from './pages/modules/IncontinenceModule';
-import LUTSModule from './pages/modules/LUTSModule';
-import PelvicFloorModule from './pages/modules/PelvicFloorModule';
-import FemaleInterfaceModule from './pages/modules/FemaleInterfaceModule';
-import MaleInterfaceModule from './pages/modules/MaleInterfaceModule';
-import NeurogenicModule from './pages/modules/NeurogenicModule';
-import DiagnosticsModule from './pages/modules/DiagnosticsModule';
-import ManagementModule from './pages/modules/ManagementModule';
-import Assessment from './pages/Assessment';
-import Glossary from './pages/Glossary';
-import Settings from './pages/Settings';
+import { lazy, Suspense } from 'react';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { Shell } from '@/components/layout/Shell';
+import Home from '@/pages/Home';
 
-function App() {
+const Learn = lazy(() => import('@/pages/Learn'));
+const LearnTopic = lazy(() => import('@/pages/LearnTopic'));
+const Cases = lazy(() => import('@/pages/Cases'));
+const CasePage = lazy(() => import('@/pages/CasePage'));
+const Practice = lazy(() => import('@/pages/Practice'));
+const Flashcards = lazy(() => import('@/pages/Flashcards'));
+const Formulas = lazy(() => import('@/pages/Formulas'));
+const Sources = lazy(() => import('@/pages/Sources'));
+const NotFound = lazy(() => import('@/pages/NotFound'));
+
+const OLD: [string, string][] = [
+  ['/incontinence', '/learn/sui'], ['/luts', '/learn/luts-terms'], ['/pelvic-floor', '/learn/prolapse'], ['/female-interface', '/learn/gsm-uti'],
+  ['/male-interface', '/learn/bph-eval'], ['/neurogenic', '/learn/nlutd'], ['/diagnostics', '/learn/uroflowmetry'], ['/management', '/learn/oab'],
+  ['/assessment', '/practice'], ['/glossary', '/flashcards'], ['/settings', '/sources'],
+];
+
+export default function App() {
   return (
-    <ThemeProvider>
-      <Router>
-        <Layout>
+    <BrowserRouter>
+      <Shell>
+        <Suspense fallback={<div className="py-20 text-center text-muted-foreground">Loading…</div>}>
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/incontinence" element={<IncontinenceModule />} />
-            <Route path="/luts" element={<LUTSModule />} />
-            <Route path="/pelvic-floor" element={<PelvicFloorModule />} />
-            <Route path="/female-interface" element={<FemaleInterfaceModule />} />
-            <Route path="/male-interface" element={<MaleInterfaceModule />} />
-            <Route path="/neurogenic" element={<NeurogenicModule />} />
-            <Route path="/diagnostics" element={<DiagnosticsModule />} />
-            <Route path="/management" element={<ManagementModule />} />
-            <Route path="/assessment" element={<Assessment />} />
-            <Route path="/glossary" element={<Glossary />} />
-            <Route path="/settings" element={<Settings />} />
+            <Route path="/learn" element={<Learn />} />
+            <Route path="/learn/:id" element={<LearnTopic />} />
+            <Route path="/cases" element={<Cases />} />
+            <Route path="/cases/:id" element={<CasePage />} />
+            <Route path="/practice" element={<Practice />} />
+            <Route path="/flashcards" element={<Flashcards />} />
+            <Route path="/formulas" element={<Formulas />} />
+            <Route path="/sources" element={<Sources />} />
+            {/* links from the first version of the app */}
+            {OLD.flatMap(([from, to]) => [
+              <Route key={from} path={from} element={<Navigate to={to} replace />} />,
+              <Route key={from + '/*'} path={from + '/*'} element={<Navigate to={to} replace />} />,
+            ])}
+            <Route path="*" element={<NotFound />} />
           </Routes>
-        </Layout>
-      </Router>
-    </ThemeProvider>
+        </Suspense>
+      </Shell>
+    </BrowserRouter>
   );
 }
-
-export default App;
